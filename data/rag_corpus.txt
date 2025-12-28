@@ -1,0 +1,33 @@
+Retrieval-Augmented Generation (RAG) is an architecture pattern designed to improve the
+accuracy and reliability of large language model outputs by grounding responses in
+external knowledge sources. Instead of relying solely on a model’s internal parameters,
+RAG systems retrieve relevant information from documents, databases, or knowledge stores
+at inference time and use that retrieved context to generate answers.
+
+A typical RAG pipeline begins by ingesting raw documents such as PDFs, text files, or web
+pages. These documents are split into smaller chunks using a chunking strategy, often
+based on fixed size, semantic boundaries, or document structure. Chunk size and overlap
+are critical design parameters: smaller chunks can improve retrieval precision, while
+larger chunks provide more contextual continuity for generation.
+
+Each chunk is converted into a numerical vector using an embedding model. Embedding
+models capture the semantic meaning of text, allowing queries and documents to be
+compared using vector similarity rather than keyword matching. The resulting embeddings
+are stored in a vector database such as PostgreSQL with pgvector, Chroma, or FAISS.
+
+When a user submits a question, the query is embedded using the same embedding model.
+The system performs a similarity search against the stored vectors to retrieve the most
+relevant chunks. This retrieval step is often evaluated using metrics like Recall@K and
+Mean Reciprocal Rank (MRR) to measure how effectively relevant information is surfaced.
+
+The retrieved chunks are then injected into a prompt and passed to a language model.
+The model generates an answer that is explicitly grounded in the retrieved context,
+which significantly reduces hallucinations and improves factual consistency. RAG
+systems are widely used in enterprise applications such as internal knowledge assistants,
+customer support bots, and document question-answering systems.
+
+Evaluating a RAG system involves assessing both retrieval quality and answer quality.
+Common evaluation dimensions include retrieval recall, answer relevance, faithfulness to
+source documents, and robustness to query variations. Iterative tuning of chunking
+strategies, embedding models, and retriever parameters is essential to achieving
+high-quality RAG performance in production.

@@ -1,0 +1,3 @@
+Retrieval-Augmented Generation (RAG) combines information retrieval with language models.
+It reduces hallucination by grounding answers in external documents.
+Groq provides extremely fast LLM inference using custom hardware.

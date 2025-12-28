@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "question": "What is Retrieval-Augmented Generation and why is it used?",
+    "answer": "Retrieval-Augmented Generation is an architecture that improves language model accuracy by retrieving external knowledge and grounding responses in retrieved context."
+  },
+  {
+    "id": 2,
+    "question": "Why does RAG reduce hallucinations in language model outputs?",
+    "answer": "Because the language model generates answers based on retrieved documents instead of relying only on its internal parameters."
+  },
+  {
+    "id": 3,
+    "question": "What role does chunking play in a RAG pipeline?",
+    "answer": "Chunking splits documents into smaller pieces to balance retrieval precision and contextual continuity."
+  },
+  {
+    "id": 4,
+    "question": "How are documents represented for similarity search in RAG systems?",
+    "answer": "Documents are converted into numerical vector embeddings using an embedding model."
+  },
+  {
+    "id": 5,
+    "question": "What happens when a user submits a query in a RAG system?",
+    "answer": "The query is embedded and compared against stored vectors to retrieve the most relevant document chunks."
+  },
+  {
+    "id": 6,
+    "question": "Which metrics are commonly used to evaluate retrieval quality in RAG?",
+    "answer": "Recall@K and Mean Reciprocal Rank are commonly used retrieval evaluation metrics."
+  },
+  {
+    "id": 7,
+    "question": "How does RAG integrate retrieved information into answer generation?",
+    "answer": "Retrieved chunks are injected into the prompt and passed to the language model to generate a grounded answer."
+  },
+  {
+    "id": 8,
+    "question": "Where are RAG systems commonly used in enterprise settings?",
+    "answer": "They are used in internal knowledge assistants, customer support bots, and document question-answering systems."
+  },
+  {
+    "id": 9,
+    "question": "What aspects are evaluated when measuring answer quality in RAG?",
+    "answer": "Answer relevance, faithfulness to source documents, and robustness to query variations are evaluated."
+  },
+  {
+    "id": 10,
+    "question": "Why is iterative tuning important for RAG systems?",
+    "answer": "Because chunking strategies, embedding models, and retriever parameters must be adjusted to achieve high-quality performance."
+  }
+]
