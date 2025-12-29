@@ -6,3 +6,5 @@ chromadb
 litellm
 python-dotenv
 sentence-transformers
+psycopg[binary]
+pgvector

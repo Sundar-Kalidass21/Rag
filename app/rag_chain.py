@@ -1,21 +1,19 @@
-from langchain_community.vectorstores import Chroma
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.runnables import RunnablePassthrough
+from app.vectorstore import get_pgvector_store
 
 def build_rag_chain(chunks, embeddings, llm):
-    # Vector store
-    vectorstore = Chroma.from_documents(
-        documents=chunks,
-        embedding=embeddings
-    )
+    # Persist vectors in Postgres
+    vectorstore = get_pgvector_store(embeddings)
+
+    # Only embed once
+    vectorstore.add_documents(chunks)
 
     retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
 
-    # Prompt
     prompt = ChatPromptTemplate.from_template(
-        """You are an assistant for question-answering tasks.
-Use ONLY the following context to answer the question.
-If you don't know the answer, say you don't know.
+        """Answer the question using ONLY the context below.
+If you don't know, say you don't know.
 
 Context:
 {context}
@@ -26,7 +24,6 @@ Question:
 Answer:"""
     )
 
-    # LCEL RAG chain (NO langchain.chains)
     rag_chain = (
         {
             "context": retriever,
